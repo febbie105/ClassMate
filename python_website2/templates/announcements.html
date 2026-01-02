@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Announcements</h2>
+
+{% if role == 'teacher' %}
+<form method="post" class="stack-form">
+  <input name="title" placeholder="Title" required>
+  <textarea name="content" placeholder="Content" required></textarea>
+  <button type="submit">Post</button>
+</form>
+{% endif %}
+
+<ul>
+  {% for a in announcements %}
+    <li><strong>{{ a.title }}</strong> — {{ a.content }} <em>(by {{ a.posted_by }})</em></li>
+  {% endfor %}
+</ul>
+{% endblock %}

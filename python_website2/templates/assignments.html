@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Assignments</h2>
+
+{% if role == 'teacher' %}
+<form method="post" class="stack-form">
+  <input name="title" placeholder="Title" required>
+  <textarea name="description" placeholder="Description"></textarea>
+  <input type="date" name="due_date">
+  <button type="submit">Create</button>
+</form>
+{% endif %}
+
+<h3>List</h3>
+<ul>
+  {% for a in assignments %}
+    <li>
+      <strong>{{ a.title }}</strong> — due {{ a.due_date }}<br>
+      {{ a.description }}
+      {% if role == 'student' %}
+        <form method="post" class="inline-form">
+          <input type="hidden" name="assignment_id" value="{{ a.id }}">
+          <input name="file_url" placeholder="Submission URL">
+          <button type="submit">Submit</button>
+        </form>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+
+<h3>Submissions</h3>
+<ul>
+  {% for s in submissions %}
+    <li>Assignment #{{ s.assignment_id }} — Student #{{ s.student_id }} — {{ s.file_url }} — Grade: {{ s.grade or 'N/A' }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

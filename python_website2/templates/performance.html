@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Performance</h2>
+<table>
+  <tr><th>Student</th><th>Attendance</th><th>Submissions</th></tr>
+  {% for row in data %}
+    <tr>
+      <td>{{ row.student }}</td>
+      <td>{{ row.attendance }}</td>
+      <td>{{ row.submissions }}</td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}

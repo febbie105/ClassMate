@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Attendance</h2>
+<form method="post">
+  <label>Date</label>
+  <input type="date" name="date">
+  <table>
+    <tr><th>Student</th><th>Status</th></tr>
+    {% for s in students %}
+      <tr>
+        <td>{{ s.name }}</td>
+        <td>
+          <select name="status_{{ s.id }}">
+            <option value="present">Present</option>
+            <option value="absent">Absent</option>
+          </select>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+  <button type="submit">Save Attendance</button>
+</form>
+
+<h3>Recent Records</h3>
+<ul>
+  {% for r in records %}
+    <li>{{ r.date }} — Student #{{ r.student_id }}: {{ r.status }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

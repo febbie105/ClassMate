@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Study Materials</h2>
+
+{% if role == 'teacher' %}
+<form method="post" class="stack-form">
+  <input name="title" placeholder="Title" required>
+  <input name="file_url" placeholder="File URL (e.g., /static/file.pdf)" required>
+  <button type="submit">Upload</button>
+</form>
+{% endif %}
+
+<ul>
+  {% for m in materials %}
+    <li><strong>{{ m.title }}</strong> — <a href="{{ m.file_url }}" target="_blank">Download</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}
